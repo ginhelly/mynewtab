@@ -6,6 +6,7 @@ import Clock from './modules/clock.js';
 import WeatherWidget from './modules/weather.js';
 import TodoList from './modules/todo.js';
 import SearchModule from './modules/search.js';
+import CardGrid from './modules/cardGrid.js';
 import Storage from './utils/storage.js';
 import LocationDetector from './utils/locationDetector.js';
 
@@ -167,6 +168,9 @@ function initApp() {
     updateSectionsHighlight(initialStatus, locationDetector.getSource());
     enableCardLinks();
 
+    const cardGrid = new CardGrid();
+    cardGrid.init();
+
     locationDetector.subscribe((isLocal, source) => {
         if (source === 'network') {
             updateSectionsHighlight(isLocal, source);
@@ -204,6 +208,7 @@ function initApp() {
         weather,
         todo,
         networkWidget,
+        cardGrid,
         locationDetector,
         storage: Storage,
         config: CONFIG

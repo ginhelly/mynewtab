@@ -680,19 +680,37 @@ body {
 
 /* Сетка карточек */
 .cards-grid {
+    --card-size: 90px;
+    --card-gap: 20px;
+    --card-row-gap: 30px;
+
     display: flex;
     flex-wrap: wrap;
-    gap: var(--gap-md);
-    justify-content: space-around;
-    row-gap: var(--gap-xl);
+    gap: var(--card-row-gap) var(--card-gap);
+    justify-content: center;
+}
+
+/* Сбалансированная раскладка: карточки разбиты на строки без «сирот» */
+.cards-grid.balanced {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--card-row-gap);
+}
+
+.cards-row {
+    display: flex;
+    justify-content: center;
+    gap: var(--card-gap);
+    max-width: 100%;
 }
 
 /* Карточка */
 .card {
     border-radius: var(--radius-sm);
-    width: 90px;
-    height: 90px;
-    margin: 5px;
+    width: var(--card-size);
+    height: var(--card-size);
+    flex: 0 0 auto;
     text-align: center;
     transition: transform 0.2s ease;
 }
@@ -871,9 +889,10 @@ body {
         max-width: calc(100% - 80px);
     }
     
-    .card {
-        width: 70px;
-        height: 70px;
+    .cards-grid {
+        --card-size: 70px;
+        --card-gap: 12px;
+        --card-row-gap: 24px;
     }
     
     .buttons {
